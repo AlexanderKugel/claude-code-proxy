@@ -1,8 +1,13 @@
 name: Sync upstream
+run-name: ${{ github.event_name == 'schedule' && format('Sync upstream ({0})', github.event.schedule) || 'Sync upstream' }}
 
 on:
   schedule:
-    - cron: '0 1 * * *'
+    - cron: '17 1 * * *'
+      timezone: 'Europe/London'
+    - cron: '42 3 * * *'
+      timezone: 'Europe/London'
+    - cron: '17 5 * * *'
       timezone: 'Europe/London'
 
   workflow_dispatch:
